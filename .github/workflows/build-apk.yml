@@ -27,10 +27,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build APK with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          command: buildozer android debug
-          buildozer_version: stable
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.buildozer"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
+            -v "$GITHUB_WORKSPACE/.buildozer:/home/user/.buildozer" \
+            -w /home/user/hostcwd \
+            ghcr.io/kivy/buildozer:latest \
+            -v android debug
 
       - name: Save the APK so you can download it
         uses: actions/upload-artifact@v4
